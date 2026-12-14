@@ -92,8 +92,8 @@ if time_input == "":
 else:
     start_time = datetime.strptime(time_input, time_format)
 
-tracks = [{'artist': get_track_artist_string(r[0]),
-           'title': get_track_title_string(r[0], r[1], r[2]),
+tracks = [{'artist': get_track_artist_string(r[0].strip()),
+           'title': get_track_title_string(r[0].strip(), r[1].strip(), r[2]),
            'timestamp': start_time + timedelta(seconds=TRACK_LENGTH * i)}
           for i, r in enumerate(results)]
 
