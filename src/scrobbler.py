@@ -66,10 +66,8 @@ tracklist = "\n".join(lines)
 regexes = OrderedDict([
     ("ABGT Youtube", r"\d+\.\s*(.*?)\s*[’‘'](.*?)[’‘']\s*(?:\[(.*?)\])?"),
     ("1001 Tracklists export", r"(?:\d+\.|\[(?:\d+:)*\d+\]) (.+?) - (.+?)(?: \((.+?)\))?( \[.*\])?$"),
-    ("Artist - Track", r"^(?:\d+\.\s*)?(.*?)\s+[-–]\s+(.*)()$"),
+    ("[optional time or tracknum] Artist - Track", r"^(?:\d+\.|\d?\d:\d\d(?::\d\d)?)?\s*(.*?)\s+[-–]\s+(.*)()$"),
     ("01. Artist - Track (Remix) [Label]", r"^\d+\.\s*(.*?)\s*-\s*([^([]+)(?:\s+\((.*?)\))?\s*(?:\[.*?\])?$"),
-    ("01. Artist - Track", r"\d+\.\s*(.*?) - (.*)()"),
-    ("01:18:52 Artist - Track", r"\d?\d:\d\d:\d\d (.*?) - (.*)()"),
     ("(01:18:52) 01. Artist - Track [Something] (Something)", r"^\([\d:]+\) \d+\. (.*?) - ([^[]*?)(?: \[([^]]*)\])?(?: \(.*?\))?$"),
     ("Traktor export", r".* \t(.*) \t(.*)()")
 ])
