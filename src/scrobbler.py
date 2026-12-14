@@ -3,6 +3,7 @@
 from collections import OrderedDict
 from datetime import datetime, timedelta
 import re
+import unicodedata
 
 from pylast import LastFMNetwork, SessionKeyGenerator
 
@@ -79,7 +80,8 @@ regex = list(regexes.values())[int(input("Pick a matcher by number: ")) - 1]
 
 print("\nRegex is {}\n".format(regex))
 
-results = re.findall(regex, tracklist, re.MULTILINE)
+# NFKC turns styled letters such as 𝗦𝗧𝗘𝗥𝗘𝗢 or 𝙈𝙖𝙙 into plain ones, but keeps accents.
+results = re.findall(regex, unicodedata.normalize('NFKC', tracklist), re.MULTILINE)
 
 time_format = '%Y-%m-%d %H:%M:%S'
 format_example = datetime.strftime(datetime.utcnow(), time_format)
